@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yogeshwaran G — Automation & Electrical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c27;
+    --border: rgba(255,255,255,0.07);
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --text: #f0ede8;
+    --muted: #888;
+    --tag-bg: rgba(249,115,22,0.1);
+    --tag-border: rgba(249,115,22,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); }
+
+  .stats-row {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+  }
+  .stat-item {}
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; letter-spacing: 0.5px; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 3rem;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: var(--surface); }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .ach-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .ach-card:hover { border-color: rgba(249,115,22,0.4); }
+  .ach-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .ach-card h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+  .ach-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 2rem;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .exp-header h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; }
+  .exp-date { font-size: 0.8rem; color: var(--accent); background: var(--tag-bg); border: 1px solid var(--tag-border); padding: 0.2rem 0.6rem; border-radius: 100px; white-space: nowrap; }
+  .exp-company { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
+  .exp-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-card li { padding-left: 1.2rem; position: relative; font-size: 0.9rem; color: #bbb; line-height: 1.65; }
+  .exp-card li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 0.1rem; }
+
+  /* PROJECTS */
+  .projects { background: var(--surface); }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .proj-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(249,115,22,0.4); transform: translateY(-3px); }
+  .proj-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .proj-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .proj-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .skill-group h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #ccc;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-row { display: flex; align-items: center; gap: 0.75rem; }
+  .contact-row a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .contact-row a:hover { color: var(--accent); }
+  .c-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+  .mobility-tag {
+    display: inline-block;
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--accent);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-top: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero, section { padding: 5rem 1.5rem 3rem; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 2rem 1.5rem; }
+    .stats-row { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">YG<span>.</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-tag">Open to Domestic & International Assignments</div>
+  <h1>Yogeshwaran G<br><em>Automation &</em><br>Electrical Engineer</h1>
+  <p class="hero-sub">
+    8+ years of end-to-end expertise in PLC programming, machine commissioning, and industrial automation retrofitting. The engineer companies call first when the machine must run on deadline.
+  </p>
+  <div class="hero-cta">
+    <a href="mailto:yogutech98@gmail.com" class="btn btn-primary">Get In Touch</a>
+    <a href="#projects" class="btn btn-ghost">View Projects</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Machines Commissioned</div></div>
+    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Solo Retrofit Projects</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">SAT Failures</div></div>
+    <div class="stat-item"><div class="stat-num">12%</div><div class="stat-label">Uptime Improvement</div></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-label">Key Achievements</div>
+  <h2>Results at a Glance</h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon">🌍</div>
+      <h3>International</h3>
+      <p>Cerutti 9-Colour ELS deployment in Nigeria — sole technical lead, full production sign-off under compressed timeline.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">⚡</div>
+      <h3>Zero Failures</h3>
+      <p>10+ machines commissioned across India and internationally with zero SAT failures on record.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">📈</div>
+      <h3>12% Uptime</h3>
+      <p>Drove measurable production efficiency improvement at Amarjothy Textiles through targeted corrective maintenance.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">✅</div>
+      <h3>ISO Audit</h3>
+      <p>Passed ISO audit on first attempt with zero corrective actions by designing comprehensive maintenance documentation.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🔋</div>
+      <h3>100% Power Reliability</h3>
+      <p>Eliminated all unscheduled power interruptions at Amarjothy Textiles through rigorous generator maintenance programs.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🔧</div>
+      <h3>8 Solo Retrofits</h3>
+      <p>All 8 retrofit projects delivered within planned downtime windows — zero unplanned production loss across every site.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2>Professional Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <h3>Automation Engineer</h3>
+        <span class="exp-date">2021 – Present</span>
+      </div>
+      <div class="exp-company">Rotomaan Automations Pvt Ltd — India / International</div>
+      <ul>
+        <li>Commissioned an 8-Colour ELS Rotogravure Printing Machine at Rotoflex Industries, Hyderabad — zero punch-list failures at SAT using Siemens S7-1500 and Simotion D servo synchronization.</li>
+        <li>Sole technical lead for international deployment of Cerutti 9-Colour ELS at Primepak Industries, Nigeria — managed cross-border logistics, language barriers, and live commissioning independently.</li>
+        <li>Designed and commissioned 3 turret indexing systems for 8-Colour MLS rotogravure lines at SPB Poly Pack (Bhopal) and Pragati Packaging (Kanpur), eliminating 100% of manual changeover downtime.</li>
+        <li>Executed 4 solo retrofit projects on slitting machines at Parle Biscuits, Srinath Rotopack, and Sysco Industries — replaced legacy automation with Siemens PLC + drives within every planned maintenance window.</li>
+        <li>Authored complete 3D GA and 2D wiring documentation packages using EPLAN Electric P8 for all projects.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <h3>Maintenance Engineer</h3>
+        <span class="exp-date">2019 – 2020</span>
+      </div>
+      <div class="exp-company">Amarjothy Textiles — India</div>
+      <ul>
+        <li>Drove 12% improvement in machine production efficiency through root-cause analysis and targeted corrective maintenance protocols.</li>
+        <li>Achieved 100% power reliability by establishing a rigorous preventive maintenance program for on-site generators, eliminating all unscheduled outages during production shifts.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <h3>Factory Maintenance & Electrical Engineer</h3>
+        <span class="exp-date">2017 – 2019</span>
+      </div>
+      <div class="exp-company">Tony Engineering — India</div>
+      <ul>
+        <li>Reduced external maintenance costs to near-zero by building in-house service programs for all critical shop-floor equipment including welding, cutting, lathe, and air compressors.</li>
+        <li>Passed ISO audit on first attempt with zero corrective actions by implementing comprehensive preventive maintenance documentation.</li>
+        <li>Solo-commissioned a 2-tank fiber dyeing machine at Mahavir Dyeing & Finishing Industries, Ludhiana — full installation through live production handover with no additional support.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label">Notable Projects</div>
+  <h2>Project Highlights</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-label">International · Nigeria</div>
+      <h3>Cerutti 9-Colour ELS — Primepak Industries</h3>
+      <p>Full international commissioning of a 9-Colour Electronic Line Shaft rotogravure machine. Managed cross-border logistics and live commissioning solo, achieving full production sign-off with zero escalations to HQ.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-label">Hyderabad · India</div>
+      <h3>8-Colour ELS — Rotoflex Industries</h3>
+      <p>Complete Simotion D servo tuning and S7-1500 PLC program delivery. SAT passed with zero punch-list failures. Full machine commissioning from electrical design through live production handover.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-label">Bhopal & Kanpur · 3 Sites</div>
+      <h3>Turret Indexing Systems — SPB Poly Pack & Pragati Packaging</h3>
+      <p>Designed, installed, and commissioned 3 turret indexing systems for 8-Colour MLS rotogravure lines, enabling continuous-reel operation and eliminating 100% of manual reel changeover downtime.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-label">Multi-site Retrofit · 4 Projects</div>
+      <h3>Slitting Machine Retrofits — Parle, Srinath, Sysco</h3>
+      <p>Stripped legacy automation from SP-Ultraflex and Kalpvrux slitting machines across 3 companies. Installed Siemens PLC + drives and restored full production capability within every planned maintenance window.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-label">Ludhiana · India</div>
+      <h3>Fiber Dyeing Machine — Mahavir Dyeing & Finishing</h3>
+      <p>Solo commissioning of a 2-tank fiber dyeing machine. Managed full installation through live production handover independently with no additional engineering support.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-label">Documentation · All Projects</div>
+      <h3>EPLAN Engineering Packages</h3>
+      <p>Authored complete 3D general arrangement and 2D wiring documentation packages using EPLAN Electric P8 for every project, standardizing drawing conventions and BOM generation across all deployments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Expertise</div>
+  <h2>Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>PLC & Motion Control</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Siemens S7-1200</span>
+        <span class="skill-tag">Siemens S7-1500</span>
+        <span class="skill-tag">Simotion D</span>
+        <span class="skill-tag">ELS Systems</span>
+        <span class="skill-tag">MLS Systems</span>
+        <span class="skill-tag">Servo Synchronization</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>HMI & Electrical Design</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Simatic HMI</span>
+        <span class="skill-tag">Weintek HMI</span>
+        <span class="skill-tag">EPLAN Electric P8</span>
+        <span class="skill-tag">EPLAN Pro Panel</span>
+        <span class="skill-tag">2D/3D Wiring Docs</span>
+        <span class="skill-tag">BOM Generation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Drives & Power</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Siemens SINAMICS</span>
+        <span class="skill-tag">VFD Drives</span>
+        <span class="skill-tag">Delta / ABB / Parker</span>
+        <span class="skill-tag">Allen Bradley</span>
+        <span class="skill-tag">Yaskawa</span>
+        <span class="skill-tag">Power Distribution</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Panel Engineering</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Control Panel Design</span>
+        <span class="skill-tag">Cabinet Assembly</span>
+        <span class="skill-tag">GA Layout Planning</span>
+        <span class="skill-tag">Full Build Cycle</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>CAD & Design</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">SolidWorks</span>
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">3D GA Layouts</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Maintenance & Software</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Root Cause Analysis</span>
+        <span class="skill-tag">Preventive Maintenance</span>
+        <span class="skill-tag">MS Office / Excel</span>
+        <span class="skill-tag">Technical Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface);">
+  <div class="section-label">Let's Connect</div>
+  <h2>Get In Touch</h2>
+  <div class="contact-wrapper">
+    <div>
+      <p class="contact-note">
+        Available for automation engineering roles, machine commissioning projects, and international deployments. With proven experience across India and Nigeria, I'm open to both domestic relocation and international project assignments.
+      </p>
+      <span class="mobility-tag">Open to Relocation & International Projects</span>
+    </div>
+    <div class="contact-info">
+      <div class="contact-row">
+        <div class="c-icon">📞</div>
+        <a href="tel:+918438004818">+91 84380 04818</a>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">✉️</div>
+        <a href="mailto:yogutech98@gmail.com">yogutech98@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">💼</div>
+        <a href="https://linkedin.com/in/yogeshwaran-g-b68252370" target="_blank" rel="noopener">linkedin.com/in/yogeshwaran-g</a>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">📍</div>
+        <span style="font-size:0.9rem; color: var(--muted);">Hosur, Tamil Nadu 635114</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Yogeshwaran G · Automation & Electrical Engineer · Built with GitHub Pages</p>
+</footer>
+
+</body>
+</html>
