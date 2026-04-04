@@ -1,2 +1,2 @@
 # Yogu.github.io
-Automation Engineer
+Automation & Electrical Engineer
